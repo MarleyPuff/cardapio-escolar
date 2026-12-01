@@ -7,22 +7,22 @@
 
 /* 1. Paleta e configurações gerais */
 :root {
-  --cor-principal: #174D46;       /* verde-petróleo */
-  --cor-principal-escura: #103B36;
-  --cor-secundaria: #DDF3E8;      /* verde-claro */
-  --cor-destaque: #FF805F;        /* coral */
-  --cor-destaque-escura: #E86549;
-  --cor-fundo: #F4F7F2;
+  --cor-principal: #1557A6;       /* azul institucional */
+  --cor-principal-escura: #0B2F63;
+  --cor-secundaria: #E4F0FF;      /* azul-claro */
+  --cor-destaque: #F2B544;        /* dourado para detalhes */
+  --cor-destaque-escura: #D99419;
+  --cor-fundo: #EEF4FC;
   --cor-superficie: #FFFFFF;
-  --cor-texto: #20312D;
-  --cor-texto-suave: #687A73;
-  --cor-borda: #DCE7E0;
-  --cor-info: #E8F2FA;
-  --cor-sucesso: #E4F5E9;
-  --cor-erro: #FCEAE7;
-  --cor-aviso: #FFF3D9;
-  --sombra-card: 0 12px 32px rgba(22, 61, 52, 0.08);
-  --sombra-hover: 0 18px 38px rgba(22, 61, 52, 0.13);
+  --cor-texto: #172B46;
+  --cor-texto-suave: #64758D;
+  --cor-borda: #D7E3F2;
+  --cor-info: #E8F2FF;
+  --cor-sucesso: #E7F6ED;
+  --cor-erro: #FCEAE9;
+  --cor-aviso: #FFF5DF;
+  --sombra-card: 0 12px 32px rgba(16, 55, 105, 0.10);
+  --sombra-hover: 0 18px 38px rgba(16, 55, 105, 0.16);
   --raio-grande: 22px;
   --raio-medio: 15px;
   --raio-pequeno: 10px;
@@ -44,9 +44,10 @@ body {
   margin: 0;
   color: var(--cor-texto);
   background:
-    radial-gradient(circle at 8% 5%, rgba(221, 243, 232, 0.9), transparent 28rem),
-    radial-gradient(circle at 96% 25%, rgba(255, 128, 95, 0.09), transparent 25rem),
-    var(--cor-fundo);
+    radial-gradient(circle at 8% 5%, rgba(190, 218, 255, 0.72), transparent 29rem),
+    radial-gradient(circle at 96% 25%, rgba(242, 181, 68, 0.13), transparent 25rem),
+    linear-gradient(145deg, #F4F8FF 0%, #EAF2FC 55%, #F7FAFF 100%);
+  background-attachment: fixed;
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -66,7 +67,10 @@ header {
   padding: 42px 22px 38px;
   color: #fff;
   text-align: center;
-  background: linear-gradient(125deg, var(--cor-principal-escura), var(--cor-principal) 62%, #287363);
+  background:
+    linear-gradient(115deg, rgba(7, 35, 78, 0.97), rgba(21, 87, 166, 0.91) 58%, rgba(47, 126, 204, 0.88)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=85") center/cover;
+  background-blend-mode: multiply;
   box-shadow: 0 8px 26px rgba(16, 59, 54, 0.16);
 }
 
@@ -93,8 +97,8 @@ header::after {
   bottom: -190px;
   width: 360px;
   height: 360px;
-  border-color: rgba(255, 128, 95, 0.35);
-  box-shadow: 0 0 0 30px rgba(255, 128, 95, 0.07);
+  border-color: rgba(242, 181, 68, 0.38);
+  box-shadow: 0 0 0 30px rgba(242, 181, 68, 0.08);
 }
 
 header h1 {
@@ -105,6 +109,22 @@ header h1 {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.045em;
+}
+
+header h1::after {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 15px auto 0;
+  padding: 6px 14px;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 999px;
+  content: "E.E. Prof. Arlindo Silvestre • Limeira - SP";
+  font-size: clamp(0.72rem, 1.8vw, 0.88rem);
+  font-weight: 650;
+  letter-spacing: 0.035em;
 }
 
 header p {
@@ -192,13 +212,13 @@ p {
 }
 
 #opcoes-refeicoes .cartao {
-  border-left: 5px solid #71B99A;
-  background: linear-gradient(120deg, #fff, #FBFEFC);
+  border-left: 5px solid #6FA8E8;
+  background: linear-gradient(120deg, #fff, #F4F8FF);
 }
 
 .cartao:hover {
   transform: translateY(-2px);
-  border-color: #C5DCD0;
+  border-color: #B8D0EE;
   box-shadow: var(--sombra-hover);
 }
 
@@ -215,7 +235,7 @@ form {
 label {
   display: block;
   margin: 12px 0 5px;
-  color: #344B43;
+  color: #29415F;
   font-size: 0.94rem;
   font-weight: 700;
 }
@@ -228,7 +248,7 @@ select {
   min-height: 47px;
   padding: 11px 14px;
   color: var(--cor-texto);
-  background: #FBFDFC;
+  background: #FAFCFF;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-pequeno);
   outline: none;
@@ -243,21 +263,21 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #9AA9A2;
+  color: #8A9BB2;
 }
 
 input:hover,
 textarea:hover,
 select:hover {
-  border-color: #A8C7B6;
+  border-color: #A9C7EA;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
   background: #fff;
-  border-color: #3C8A70;
-  box-shadow: 0 0 0 4px rgba(60, 138, 112, 0.13);
+  border-color: #397CC5;
+  box-shadow: 0 0 0 4px rgba(57, 124, 197, 0.14);
 }
 
 input[type="radio"] {
@@ -287,7 +307,7 @@ button {
   background: linear-gradient(135deg, var(--cor-principal), #287363);
   border: 0;
   border-radius: 12px;
-  box-shadow: 0 6px 14px rgba(23, 77, 70, 0.17);
+  box-shadow: 0 6px 14px rgba(21, 87, 166, 0.20);
   cursor: pointer;
   font: inherit;
   font-weight: 750;
@@ -298,17 +318,17 @@ button {
 button:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: saturate(1.08);
-  box-shadow: 0 10px 20px rgba(23, 77, 70, 0.22);
+  box-shadow: 0 10px 20px rgba(21, 87, 166, 0.25);
 }
 
 button:active:not(:disabled) {
   transform: translateY(0) scale(0.985);
-  box-shadow: 0 3px 8px rgba(23, 77, 70, 0.16);
+  box-shadow: 0 3px 8px rgba(21, 87, 166, 0.18);
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid rgba(255, 128, 95, 0.75);
+  outline: 3px solid rgba(242, 181, 68, 0.85);
   outline-offset: 3px;
 }
 
@@ -336,7 +356,7 @@ button:disabled {
   margin: 0;
   padding: 10px 15px;
   color: var(--cor-principal);
-  background: #F5FAF7;
+  background: #F5F9FF;
   border: 1px solid var(--cor-borda);
   border-radius: 999px;
   cursor: pointer;
@@ -345,7 +365,7 @@ button:disabled {
 
 .opcoes label:hover {
   background: var(--cor-secundaria);
-  border-color: #A9CFBA;
+  border-color: #A9C7EA;
   transform: translateY(-1px);
 }
 
@@ -353,11 +373,11 @@ button:disabled {
   color: #fff;
   background: var(--cor-principal);
   border-color: var(--cor-principal);
-  box-shadow: 0 4px 12px rgba(23, 77, 70, 0.16);
+  box-shadow: 0 4px 12px rgba(21, 87, 166, 0.18);
 }
 
 .opcoes label:has(input:focus-visible) {
-  outline: 3px solid rgba(255, 128, 95, 0.55);
+  outline: 3px solid rgba(242, 181, 68, 0.60);
   outline-offset: 2px;
 }
 
@@ -444,14 +464,14 @@ button:disabled {
 }
 
 a {
-  color: #26745F;
+  color: #1557A6;
   font-weight: 700;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--cor-destaque-escura);
+  color: #B97808;
 }
 
 /* 11. Relatórios e barras */
@@ -474,7 +494,7 @@ a:hover {
 .barra-fundo {
   height: 13px;
   overflow: hidden;
-  background: #E9EFEB;
+  background: #E7EEF8;
   border-radius: 999px;
 }
 
