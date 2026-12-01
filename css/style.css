@@ -589,3 +589,284 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ============================================================
+   14. CAMADA VISUAL PREMIUM — E.E. PROF. ARLINDO SILVESTRE
+   Fotografias ilustrativas de alimentação saudável + acabamento
+   institucional. Não altera HTML, IDs ou funções JavaScript.
+   ============================================================ */
+
+:root {
+  --largura-conteudo: 1120px;
+  --azul-profundo: #082957;
+  --azul-vivo: #1768BD;
+  --azul-claro: #DCEBFA;
+  --dourado: #F4BD4F;
+}
+
+/* Fundo com profundidade e áreas claras para facilitar a leitura */
+body {
+  background:
+    radial-gradient(ellipse at 6% 12%, rgba(173, 209, 250, 0.52), transparent 31rem),
+    radial-gradient(ellipse at 94% 46%, rgba(244, 189, 79, 0.12), transparent 26rem),
+    linear-gradient(145deg, #F7FAFF 0%, #EAF2FC 48%, #F8FBFF 100%);
+  background-attachment: fixed;
+}
+
+/* Cabeçalho fotográfico com contraste e aparência institucional */
+header {
+  min-height: 250px;
+  padding: 54px 24px 48px;
+  background:
+    linear-gradient(105deg, rgba(5, 28, 65, 0.96) 0%, rgba(11, 58, 119, 0.88) 48%, rgba(18, 91, 166, 0.70) 100%),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=90") center 46%/cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 14px 38px rgba(8, 41, 87, 0.22);
+}
+
+header h1 {
+  position: relative;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.22);
+}
+
+header p {
+  margin-top: 12px;
+  padding: 8px 16px;
+  display: table;
+  max-width: min(720px, 94%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 999px;
+  background: rgba(4, 27, 62, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+/* Faixa de impacto visual logo na entrada do conteúdo */
+main::before {
+  content: "ALIMENTAÇÃO ESCOLAR  •  SAÚDE  •  APRENDIZADO";
+  display: flex;
+  min-height: 205px;
+  align-items: flex-end;
+  padding: 28px clamp(20px, 4vw, 38px);
+  margin: 0 0 28px;
+  overflow: hidden;
+  color: #FFFFFF;
+  background:
+    linear-gradient(90deg, rgba(5, 32, 72, 0.88), rgba(11, 67, 132, 0.48) 58%, rgba(8, 39, 82, 0.12)),
+    url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=88") center 48%/cover;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 26px;
+  box-shadow: 0 18px 42px rgba(12, 54, 105, 0.20);
+  font-size: clamp(1.05rem, 2.7vw, 1.55rem);
+  font-weight: 850;
+  letter-spacing: 0.055em;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Cartões principais com bordas suaves e efeito de profundidade */
+section,
+.cartao {
+  border-color: rgba(198, 216, 239, 0.92);
+  box-shadow: 0 12px 34px rgba(13, 54, 103, 0.085);
+}
+
+section {
+  overflow: hidden;
+  padding: 27px;
+  background: rgba(255, 255, 255, 0.96);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+section:hover {
+  box-shadow: 0 17px 42px rgba(13, 54, 103, 0.12);
+}
+
+section h2 {
+  position: relative;
+  display: table;
+  padding-bottom: 10px;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--azul-vivo), var(--dourado));
+}
+
+/* Imagens diferentes para áreas importantes do sistema.
+   As faixas aparecem apenas quando o respectivo conteúdo existe. */
+section:has(#lista-refeicoes)::before,
+section:has(#opcoes-refeicoes)::before,
+section:has(#area-resposta)::before,
+section:has(#relatorio)::before,
+section:has(#lista-estudantes)::before {
+  content: "";
+  display: block;
+  height: 118px;
+  margin: -27px -27px 22px;
+  background-position: center;
+  background-size: cover;
+  border-radius: 21px 21px 0 0;
+}
+
+section:has(#lista-refeicoes)::before {
+  background-image:
+    linear-gradient(90deg, rgba(5, 35, 77, 0.70), rgba(13, 83, 155, 0.08)),
+    url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=85");
+}
+
+section:has(#opcoes-refeicoes)::before {
+  background-image:
+    linear-gradient(90deg, rgba(5, 35, 77, 0.70), rgba(13, 83, 155, 0.08)),
+    url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85");
+}
+
+section:has(#area-resposta)::before {
+  background-image:
+    linear-gradient(90deg, rgba(5, 35, 77, 0.68), rgba(13, 83, 155, 0.08)),
+    url("https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1400&q=85");
+}
+
+section:has(#relatorio)::before,
+section:has(#lista-estudantes)::before {
+  background-image:
+    linear-gradient(90deg, rgba(5, 35, 77, 0.72), rgba(13, 83, 155, 0.08)),
+    url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1400&q=85");
+}
+
+/* Cartões de refeições com acabamento mais expressivo */
+.cartao {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%);
+  border-radius: 17px;
+  box-shadow: 0 7px 22px rgba(14, 56, 106, 0.075);
+}
+
+#lista-refeicoes .cartao {
+  border-left: 5px solid var(--dourado);
+}
+
+#opcoes-refeicoes .cartao {
+  border-left: 5px solid #4C91D8;
+  background: linear-gradient(125deg, #FFFFFF, #EEF6FF);
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  border-color: #9FC3EA;
+  box-shadow: 0 16px 30px rgba(14, 56, 106, 0.13);
+}
+
+/* Campos com aparência mais moderna */
+input,
+textarea,
+select {
+  background: linear-gradient(180deg, #FFFFFF, #F8FBFF);
+  border-color: #CDDBEC;
+  border-radius: 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--azul-vivo);
+  box-shadow: 0 0 0 4px rgba(23, 104, 189, 0.13);
+}
+
+/* Botões em azul institucional, com destaque dourado discreto */
+button {
+  background: linear-gradient(135deg, #0B3D7A 0%, #1768BD 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  box-shadow: 0 8px 18px rgba(11, 61, 122, 0.23);
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #082F63 0%, #1C78D2 100%);
+  box-shadow: 0 12px 24px rgba(11, 61, 122, 0.28);
+}
+
+/* Selos e pequenos destaques */
+#data-cardapio {
+  color: #0B3D7A;
+  background: linear-gradient(120deg, #E8F2FF, #FFF5DE);
+  border: 1px solid #D9E6F5;
+}
+
+.mensagem {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(23, 72, 126, 0.045);
+}
+
+.barra-fundo {
+  height: 15px;
+  background: #E5EDF7;
+}
+
+.barra-preenchida {
+  background: linear-gradient(90deg, #1557A6, #4D9AE5);
+}
+
+/* Rodapé, quando presente no HTML */
+footer {
+  margin-top: 42px;
+  padding: 24px 20px;
+  color: #EAF3FF;
+  text-align: center;
+  background: linear-gradient(120deg, #082957, #1557A6);
+  border-top: 4px solid var(--dourado);
+}
+
+footer a {
+  color: #FFFFFF;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 640px) {
+  header {
+    min-height: 220px;
+    padding: 66px 18px 34px;
+  }
+
+  header p {
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 14px;
+  }
+
+  main::before {
+    min-height: 150px;
+    margin-bottom: 20px;
+    border-radius: 19px;
+    font-size: 1rem;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  section:has(#lista-refeicoes)::before,
+  section:has(#opcoes-refeicoes)::before,
+  section:has(#area-resposta)::before,
+  section:has(#relatorio)::before,
+  section:has(#lista-estudantes)::before {
+    height: 88px;
+    margin: -18px -18px 18px;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .cartao,
+  section {
+    will-change: transform;
+  }
+}
